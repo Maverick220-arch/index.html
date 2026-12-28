@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b13">
+<title>NEXORA | Gaming Top-Up Store</title>
+
+<style>
+:root {
+  --bg: #080b13;
+  --panel: #151d2d;
+  --gold: #f6c15c;
+  --white: #ffffff;
+  --muted: #a5afc0;
+  --line: #293347;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #101725;
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 900;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 5px;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.hero {
+  padding: 65px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.hero-card {
+  background: linear-gradient(135deg,#27344c,#111827);
+  border: 1px solid var(--gold);
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.hero-card h2 {
+  color: var(--gold);
+  font-size: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gold);
+  color: #111;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: .85;
+}
+
+.section {
+  padding: 35px 0;
+}
+
+.section h2 {
+  font-size: 27px;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.product {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  transition: .2s;
+}
+
+.product:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.product .icon {
+  font-size: 30px;
+}
+
+.product h3 {
+  font-size: 18px;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.product p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.product button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 23px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #080d17;
+  color: white;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary strong {
+  color: var(--gold);
+}
+
+.announcement {
+  background: linear-gradient(120deg,#48361b,#182235);
+  border: 1px solid var(--gold);
+  border-radius: 15px;
+  padding: 22px;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.payment {
+  background: #182235;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid var(--line);
+}
+
+.notice {
+  background: #443519;
+  padding: 15px;
+  border-radius: 10px;
+  color: #ffe0a0;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:750px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+}
+
+@media(max-width:480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">◆ NEXORA</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#promotion">Promotions</a>
+      <a href="#order">Order</a>
+      <a href="#payment">Payment</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero" id="home">
+
+  <div>
+    <p style="color:#f6c15c;font-weight:bold;">
+      WELCOME TO NEXORA GAMING
+    </p>
+
+    <h1>
+      LEVEL UP.<br>
+      <span>PLAY BIGGER.</span>
+    </h1>
+
+    <p>
+      Welcome to NEXORA, your gaming top-up destination.
+      Get your diamonds, memberships and Booyah Pass
+      through a simple ordering experience.
+    </p>
+
+    <a href="#shop" class="btn">EXPLORE PACKAGES</a>
+
+    <a href="https://wa.me/2348069066778"
+       class="btn"
+       target="_blank"
+       rel="noopener">
+       WHATSAPP
+    </a>
+  </div>
+
+  <div class="hero-card">
+    <h2>NEXORA</h2>
+    <h3>YOUR GAME. YOUR RULES.</h3>
+    <p>TOP UP • GEAR UP • BOOYAH!</p>
+  </div>
+
+</section>
+
+<section class="section" id="promotion">
+
+  <h2>📢 NEXORA ANNOUNCEMENTS</h2>
+
+  <div class="announcement">
+    <h3>🔥 Welcome to NEXORA!</h3>
+
+    <p>
+      We are excited to welcome you to NEXORA Gaming Store.
+      Explore our packages and send your orders directly
+      through WhatsApp.
+    </p>
+
+    <p>
+      Stay tuned for upcoming promotions, special offers
+      and exciting gaming deals!
+    </p>
+  </div>
+
+</section>
+
+<section class="section" id="shop">
+
+  <h2>🎮 AVAILABLE PACKAGES</h2>
+
+  <p class="subtitle">
+    Select your preferred package.
+  </p>
+
+  <div class="grid" id="products"></div>
+
+</section>
+
+<section class="section" id="order">
+
+  <h2>🛒 CREATE YOUR ORDER</h2>
+
+  <div class="card">
+
+    <form id="orderForm">
+
+      <label>Selected Package</label>
+      <input id="packageName" readonly
+             placeholder="Choose a package above">
+
+      <label>Package Price</label>
+      <input id="packagePrice" readonly
+             placeholder="₦0">
+
+      <label>Free Fire Player UID</label>
+      <input id="uid"
+             placeholder="Enter your Player UID"
+             required>
+
+      <label>In-game Name</label>
+      <input id="nickname"
+             placeholder="Enter your game name">
+
+      <label>Customer Name</label>
+      <input id="customer"
+             placeholder="Enter your name">
+
+      <button class="btn" type="submit">
+        ORDER THROUGH WHATSAPP
+      </button>
+
+    </form>
+
+    <div id="result"></div>
+
+  </div>
+
+</section>
+
+<section class="section" id="payment">
+
+  <h2>💳 PAYMENT METHODS</h2>
+
+  <p class="subtitle">
+    Available payment channels.
+  </p>
+
+  <div class="payment-grid">
+
+    <div class="payment">
+      <h3>💳 VISA</h3>
+      <p>Card payment gateway required</p>
+    </div>
+
+    <div class="payment">
+      <h3>🟢 OPAY</h3>
+      <p>Merchant integration required</p>
+    </div>
+
+    <div class="payment">
+      <h3>🟣 PALMPAY</h3>
+      <p>Merchant integration required</p>
+    </div>
+
+    <div class="payment">
+      <h3>📱 MTN</h3>
+      <p>Payment partner integration required</p>
+    </div>
+
+  </div>
+
+  <div class="notice">
+    <strong>PAYMENT SECURITY NOTICE</strong><br>
+
+    Automatic payment verification is not yet connected.
+    A secure payment gateway and backend are required
+    before transactions can be verified automatically.
+    Never trust payment screenshots as confirmation.
+  </div>
+
+</section>
+
+<section class="section">
+
+  <h2>📞 CUSTOMER SUPPORT</h2>
+
+  <div class="card">
+
+    <h3>Need assistance?</h3>
+
+    <p>
+      Contact NEXORA through WhatsApp.
+    </p>
+
+    <a href="https://wa.me/2348069066778"
+       class="btn"
+       target="_blank"
+       rel="noopener">
+       CHAT WITH US
+    </a>
+
+    <p>Phone: 08069066778</p>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <h2>🔐 ORDER TRACKING</h2>
+
+  <div class="card">
+
+    <label>Enter Order Reference</label>
+
+    <input id="trackingRef"
+           placeholder="NEX-XXXXXX">
+
+    <button class="btn" onclick="trackOrder()">
+      TRACK ORDER
+    </button>
+
+    <div id="trackingResult"></div>
+
+  </div>
+
+</section>
+
+<section class="section" id="admin">
+
+  <h2>👑 PRIVATE MANAGEMENT</h2>
+
+  <div class="card">
+
+    <h3>Owner Administration</h3>
+
+    <p class="subtitle">
+      Manage orders, payments, staff accounts,
+      packages and announcements.
+    </p>
+
+    <p class="notice">
+      A protected owner dashboard requires
+      server-side authentication and database access.
+      This section is informational and does not
+      provide a secure login yet.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="section" id="staff">
+
+  <h2>🛡️ STAFF PORTAL</h2>
+
+  <div class="card">
+
+    <h3>Staff Access</h3>
+
+    <p>
+      Staff accounts will be created by the owner.
+      Staff permissions should be limited to their
+      assigned duties.
+    </p>
+
+    <p class="notice">
+      Staff authentication must be implemented
+      securely on the backend. Do not use a
+      front-end-only password form for real accounts.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <h2 style="color:#f6c15c;">NEXORA</h2>
+
+  <p>YOUR GAME. YOUR RULES.</p>
+
+  <p>
+    Gaming Top-Ups Made Simple.
+  </p>
+
+  <p>
+    WhatsApp: 08069066778
+  </p>
+
+  <p>
+    Independent gaming top-up store.
+    Not affiliated with Garena or Free Fire.
+  </p>
+
+  © 2026 NEXORA. All Rights Reserved.
+
+</footer>
+
+<script>
+
+const WHATSAPP_NUMBER = "2348069066778";
+
+const packages = [
+
+  {
+    name: "100 Diamonds",
+    price: 1000,
+    icon: "💎"
+  },
+
+  {
+    name: "310 Diamonds",
+    price: 3000,
+    icon: "💎"
+  },
+
+  {
+    name: "520 Diamonds",
+    price: 5000,
+    icon: "💎"
+  },
+
+  {
+    name: "Weekly Lite Membership",
+    price: 750,
+    icon: "⚡"
+  },
+
+  {
+    name: "Weekly Membership",
+    price: 5000,
+    icon: "👑"
+  },
+
+  {
+    name: "Monthly Membership",
+    price: 15000,
+    icon: "🏆"
+  },
+
+  {
+    name: "Booyah Pass",
+    price: 3750,
+    icon: "🎟️"
+  }
+
+];
+
+let selectedPackage = null;
+
+function formatMoney(amount) {
+
+  return "₦" + amount.toLocaleString("en-NG");
+
+}
+
+function displayProducts() {
+
+  const container =
+    document.getElementById("products");
+
+  container.innerHTML = "";
+
+  packages.forEach((item,index) => {
+
+    container.innerHTML += `
+
+      <div class="product">
+
+        <div class="icon">${item.icon}</div>
+
+        <h3>${item.name}</h3>
+
+        <div class="price">
+          ${formatMoney(item.price)}
+        </div>
+
+        <p>Free Fire Gaming Package</p>
+
+        <button class="btn"
+          onclick="selectPackage(${index})">
+
+          SELECT PACKAGE
+
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
+}
+
+function selectPackage(index) {
+
+  selectedPackage = packages[index];
+
+  document.getElementById("packageName")
+    .value = selectedPackage.name;
+
+  document.getElementById("packagePrice")
+    .value = formatMoney(selectedPackage.price);
+
+  document.getElementById("order")
+    .scrollIntoView({behavior:"smooth"});
+
+}
+
+function generateReference() {
+
+  return "NEX-" +
+    Math.random()
+      .toString(36)
+      .substring(2,8)
+      .toUpperCase();
+
+}
+
+document.getElementById("orderForm")
+.addEventListener("submit",function(event) {
+
+  event.preventDefault();
+
+  if(!selectedPackage) {
+
+    alert("Please select a package first.");
+
+    return;
+
+  }
+
+  const uid =
+    document.getElementById("uid").value.trim();
+
+  if(!/^[0-9]{5,20}$/.test(uid)) {
+
+    alert("Please enter a valid numeric Player UID.");
+
+    return;
+
+  }
+
+  const nickname =
+    document.getElementById("nickname").value.trim();
+
+  const customer =
+    document.getElementById("customer").value.trim();
+
+  const reference = generateReference();
+
+  const order = {
+
+    reference: reference,
+
+    package: selectedPackage.name,
+
+    price: selectedPackage.price,
+
+    uid: uid,
+
+    nickname: nickname,
+
+    customer: customer,
+
+    status: "Awaiting confirmation",
+
+    date: new Date().toLocaleString()
+
+  };
+
+  let orders = [];
+
+  try {
+
+    orders = JSON.parse(
+      localStorage.getItem("nexoraOrders") || "[]"
+    );
+
+  } catch(error) {
+
+    orders = [];
+
+  }
+
+  orders.push(order);
+
+  localStorage.setItem(
+    "nexoraOrders",
+    JSON.stringify(orders)
+  );
+
+  const message =
+
+`Hello NEXORA!
+
+I want to place a gaming top-up order.
+
+Order Reference: ${reference}
+
+Package: ${order.package}
+
+Price: ${formatMoney(order.price)}
+
+Player UID: ${uid}
+
+In-game Name: ${nickname || "Not provided"}
+
+Customer Name: ${customer || "Not provided"}
+
+Please confirm availability and payment instructions.
+
+Thank you!`;
+
+  document.getElementById("result").innerHTML = `
+
+    <div class="notice">
+
+      <strong>ORDER CREATED SUCCESSFULLY!</strong>
+
+      <p>Reference: ${reference}</p>
+
+      <p>Package: ${order.package}</p>
+
+      <p>Amount: ${formatMoney(order.price)}</p>
+
+      <p>Opening WhatsApp...</p>
+
+    </div>
+
+  `;
+
+  const whatsappURL =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL,"_blank");
+
+});
+
+function trackOrder() {
+
+  const reference = document
+    .getElementById("trackingRef")
+    .value.trim().toUpperCase();
+
+  let orders = [];
+
+  try {
+
+    orders = JSON.parse(
+      localStorage.getItem("nexoraOrders") || "[]"
+    );
+
+  } catch(error) {
+
+    orders = [];
+
+  }
+
+  const order = orders.find(
+    item => item.reference === reference
+  );
+
+  const result =
+    document.getElementById("trackingResult");
+
+  if(!order) {
+
+    result.innerHTML = `
+
+      <div class="notice">
+        Order not found on this device.
+        Check your reference number.
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+  result.innerHTML = `
+
+    <div class="notice">
+
+      <h3>ORDER FOUND</h3>
+
+      <p>Reference: ${order.reference}</p>
+
+      <p>Package: ${order.package}</p>
+
+      <p>Amount: ${formatMoney(order.price)}</p>
+
+      <p>Player UID: ${order.uid}</p>
+
+      <p>Status: ${order.status}</p>
+
+      <p>Date: ${order.date}</p>
+
+    </div>
+
+  `;
+
+}
+
+displayProducts();
+
+</script>
+
+</body>
+</html>
+
+
+
